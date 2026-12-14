@@ -18,6 +18,7 @@
 | 01 | 土豆姐的许愿式编程 | 土豆姐 | 代码重构、性能优化、项目审查 | [prompts/01-wishful-programming.md](prompts/01-wishful-programming.md) |
 | 02 | 全历史安全审计 | 本仓实测 | Agent 历史会话复盘、注入/恶意执行/隐私外泄排查 | [prompts/02-full-history-security-audit.md](prompts/02-full-history-security-audit.md) |
 | 03 | 反直觉的不公平优势 | 本仓收录 | 求洞见、跳出自我提升套路、换视角 | [prompts/03-unfair-advantage-thinking.md](prompts/03-unfair-advantage-thinking.md) |
+| 04 | Thariq 的 agent 复杂项目构建法 | Thariq [@trq212](https://x.com/trq212) | 从零做复杂新项目：spec 面试 → 交互 mockup → 分块构建 | [prompts/04-agent-project-workflow.md](prompts/04-agent-project-workflow.md) |
 
 ## 01 · 土豆姐的许愿式编程
 
@@ -62,6 +63,20 @@
 - 它是**提问生成器，不是知识来源**——输出是待检验的假设，不是结论
 - 必须配二段追问（反例 / 失效条件 / 谁真靠它赢过），否则收获的是"伪反直觉"
 - 不可执行的反直觉洞见，和鸡汤只差措辞：最后一定要落到"这周最小的验证动作"
+
+## 04 · Thariq 的 agent 复杂项目构建法
+
+做复杂新项目时，最容易犯的错不是提示词写得差，而是**信息给晚了**。这条帖给出五步流水线：详细 spec 并让模型反过来面试你 → 做可交互 HTML mockup 把核心流程先跑一遍 → 把这份上下文交给 agent、拆活、一块块建 → 按需迭代 → 偏离太多就带着新信息重来。
+
+原帖最后一句才是重点：**从 spec（甚至从一句提示词）一次性生成依然很差，哪怕模型做得到**——一次性生成把「发现问题」推迟到了最贵的时候。
+
+补充帖还给了一个和当下多智能体热相反的判断：用子 agent / swarm 拆**一个具体任务**没用，主线程就行；有用的是分叉出**彼此独立**的工作线（先规划，再让两个子会话各自实现一个角色）。
+
+⚠️ 用前必读：[完整说明](prompts/04-agent-project-workflow.md)
+
+- 「让模型面试你」的价值在**问题**不在答案：它必须交出一份「未验证假设」清单
+- mockup 做到像素级就是时间黑洞，对 agent 没有信息增量
+- 「扔掉重来」的触发条件是**架构假设被推翻**，不是代码不优雅——分不清就会无限重启
 
 ## 贡献
 
